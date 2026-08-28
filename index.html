@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoMonitor - Sistema de Automação IoT</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <span class="badge">Hackathon ZPE Barcarena 2026</span>
+    <h1>EcoMonitor - Gestão Inteligente IoT</h1>
+    <p>Automação e Eficiência Energética Presencial sem Desperdício</p>
+  </header>
+
+  <div class="container">
+    
+    <!-- Topo: Métricas em Tempo Real -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <span class="title">Ambientes</span>
+        <span class="value" style="color: #f8fafc;">3 Salas</span>
+      </div>
+      <div class="metric-card">
+        <span class="title">Status do Consumo</span>
+        <span class="value" id="total-status">Otimizado</span>
+      </div>
+      <div class="metric-card">
+        <span class="title">Economia Estimada</span>
+        <span class="value" id="kwh-saved">0.00 kWh</span>
+      </div>
+      <div class="metric-card">
+        <span class="title">Economia Financeira</span>
+        <span class="value" id="money-saved">R$ 0,00</span>
+      </div>
+    </div>
+
+    <!-- Controle Global da Tolerância do Sensor -->
+    <div class="global-controls">
+      <div>
+        <strong>Simulador do Sensor de Presença (mmWave Radar)</strong>
+        <p style="font-size: 0.85rem; color: #94a3b8;">Ajuste o tempo de tolerância para testes rápidos na banca.</p>
+      </div>
+      <div>
+        <label for="demo-speed">Tempo de Desligamento: </label>
+        <select id="demo-speed" class="select-input" onchange="updateTolerances()">
+          <option value="5">5 Segundos (Demo Rápida)</option>
+          <option value="10" selected>10 Segundos (Modo Pitch)</option>
+          <option value="600">10 Minutos (Ambiente Real)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid das 3 Salas -->
+    <div class="rooms-grid">
+      
+      <!-- Sala 1 -->
+      <div class="room-card" id="room-1">
+        <div class="room-header">
+          <span class="room-title">Sala 1 - Reunião ZPE</span>
+          <span class="status-badge empty" id="badge-1">Desocupada</span>
+        </div>
+        <div class="equipments">
+          <div class="equip-item">
+            <span>💡 Iluminação LED</span>
+            <span class="equip-state off" id="light-1">DESLIGADO</span>
+          </div>
+          <div class="equip-item">
+            <span>❄️ Ar-Condicionado HVAC</span>
+            <span class="equip-state off" id="ac-1">DESLIGADO</span>
+          </div>
+        </div>
+        <div class="timer-display" id="timer-1">
+          Ausência detectada. Desligando em: <b id="time-val-1">10</b>s
+        </div>
+        <button class="action-btn btn-enter" id="btn-1" onclick="togglePresence(1)">
+          Simular Entrada de Pessoa
+        </button>
+      </div>
+
+      <!-- Sala 2 -->
+      <div class="room-card" id="room-2">
+        <div class="room-header">
+          <span class="room-title">Sala 2 - Diretoria</span>
+          <span class="status-badge empty" id="badge-2">Desocupada</span>
+        </div>
+        <div class="equipments">
+          <div class="equip-item">
+            <span>💡 Iluminação LED</span>
+            <span class="equip-state off" id="light-2">DESLIGADO</span>
+          </div>
+          <div class="equip-item">
+            <span>❄️ Ar-Condicionado HVAC</span>
+            <span class="equip-state off" id="ac-2">DESLIGADO</span>
+          </div>
+        </div>
+        <div class="timer-display" id="timer-2">
+          Ausência detectada. Desligando em: <b id="time-val-2">10</b>s
+        </div>
+        <button class="action-btn btn-enter" id="btn-2" onclick="togglePresence(2)">
+          Simular Entrada de Pessoa
+        </button>
+      </div>
+
+      <!-- Sala 3 -->
+      <div class="room-card" id="room-3">
+        <div class="room-header">
+          <span class="room-title">Sala 3 - Operação</span>
+          <span class="status-badge empty" id="badge-3">Desocupada</span>
+        </div>
+        <div class="equipments">
+          <div class="equip-item">
+            <span>💡 Iluminação LED</span>
+            <span class="equip-state off" id="light-3">DESLIGADO</span>
+          </div>
+          <div class="equip-item">
+            <span>❄️ Ar-Condicionado HVAC</span>
+            <span class="equip-state off" id="ac-3">DESLIGADO</span>
+          </div>
+        </div>
+        <div class="timer-display" id="timer-3">
+          Ausência detectada. Desligando em: <b id="time-val-3">10</b>s
+        </div>
+        <button class="action-btn btn-enter" id="btn-3" onclick="togglePresence(3)">
+          Simular Entrada de Pessoa
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Painel do Gerente (Logs de Atuação) -->
+    <div class="dashboard-panel">
+      <h2 style="font-size: 1.2rem; margin-bottom: 0.8rem;">Painel do Gerente - Logs do Sistema MQTT/IoT</h2>
+      <ul class="log-list" id="log-list">
+        <li class="log-item">
+          <span>Sistema EcoMonitor iniciado e conectado aos sensores.</span>
+          <span class="log-time">Agora</span>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>EcoMonitor - Hackathon ZPE Barcarena 2026 | Senac PA</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
